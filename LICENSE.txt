@@ -1,0 +1,30 @@
+RallyScope 软件许可协议 / Software License Agreement
+© 2026 Severus Chu. All rights reserved.
+
+---
+
+软件权属
+RallyScope 是闭源软件，著作权归 Severus Chu 所有。本许可不转让著作权，也不授予获取源代码的权利。
+
+使用范围
+本许可允许您安装和使用本软件，仅限个人非商业用途。如需商用，须事先取得 Severus Chu 的单独书面授权。
+
+分发与转授权
+未经 Severus Chu 书面授权，不得分发、出售、出租或转授权本软件，不得发布修改版或移除版权声明。
+
+保留权利
+Severus Chu 保留本协议未明确授予的所有权利。本协议不影响您依法享有且不可放弃的权利。
+
+---
+
+Ownership
+RallyScope is closed-source software. Severus Chu owns the copyright. This license does not transfer copyright or grant access to the source code.
+
+Permitted use
+You may install and use this software for personal, non-commercial purposes only. Any commercial use requires separate prior written authorization from Severus Chu.
+
+Distribution and sublicensing
+Without written authorization from Severus Chu, you may not distribute, sell, rent or sublicense this software, publish modified versions or remove copyright notices.
+
+Reserved rights
+Severus Chu reserves all rights not expressly granted by this agreement. This agreement does not limit any rights that cannot be waived under applicable law.
