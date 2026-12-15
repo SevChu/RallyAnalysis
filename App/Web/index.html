@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-rally-local'; style-src 'unsafe-inline'; media-src file:; base-uri 'none'; form-action 'none'">
+  <title data-en="RallyScope · Rally Analysis">RallyScope · 回合分析</title>
+  <!-- STYLE -->
+</head>
+<body>
+<main aria-label="网球回合分析" data-label-en="Tennis rally analysis">
+  <div class="rs-shell">
+    <div class="rs-top">
+      <div class="rs-brand"><span class="rs-ball" aria-hidden="true"></span>RallyScope</div>
+      <div class="rs-match">
+        <div class="rs-pair">回合分析</div>
+        <div class="rs-event">本地回放</div>
+      </div>
+      <nav aria-label="视频和分析" data-label-en="Video and analysis">
+        <button class="rs-import" title="导入视频  ⌘O" data-title-en="Import Video  ⌘O" data-en="Import"><svg viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 19l3-8h16l-3 9H4Z"/></svg>导入视频</button>
+        <button class="rs-analyze" title="选择片段并分析  ⌘R" data-title-en="Select a clip for analysis  ⌘R" data-en="Analyze"><svg viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1-.5-10 7 7 0 0 1 13 1A4.6 4.6 0 0 1 18 18h-1M12 21V11m-4 4 4-4 4 4"/></svg>云端分析</button>
+        <button class="rs-history" aria-label="本次回放" data-label-en="Session Replays" title="本次回放  ⌘Y" data-title-en="Session Replays  ⌘Y"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2"/></svg></button>
+        <button class="rs-settings" aria-label="设置 API Key" data-label-en="Set API Key" title="设置 API Key  ⌘," data-title-en="Set API Key  ⌘,"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m10 2-.7 2.4-2.2 1.3L4.6 5l-2 3.5 1.8 1.8v3.4l-1.8 1.8 2 3.5 2.5-.7 2.2 1.3L10 22h4l.7-2.4 2.2-1.3 2.5.7 2-3.5-1.8-1.8v-3.4l1.8-1.8-2-3.5-2.5.7-2.2-1.3L14 2Z"/></svg></button>
+      </nav>
+      <div class="rs-readout" aria-label="当前球速" data-label-en="Ball speed">
+        <div class="rs-kicker" data-en="Ball speed">当前球速<span class="rs-note">等待发球</span></div>
+        <div class="rs-speed"><span class="rs-current">–</span><span class="rs-unit">km/h</span></div>
+        <div class="rs-meter" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="rs-view">
+      <div class="rs-film">
+        <video playsinline preload="auto" disablepictureinpicture aria-label="本机比赛片段" data-label-en="Local match video"></video>
+        <div class="rs-welcome" hidden>
+          <span class="rs-ball"></span>
+          <h1 data-en="Import a tennis video">导入一段网球录像</h1>
+          <p data-en="MOV, MP4 or M4V · Play offline after import">支持 MOV、MP4 和 M4V · 导入后可离线播放</p>
+          <button class="rs-pick solid" data-en="Choose Video">选择视频 <small>⌘O</small></button>
+        </div>
+        <div class="rs-warning" role="alert" hidden></div>
+
+      </div>
+      <div class="rs-angles" aria-label="球路模拟" data-label-en="Shot trajectories">
+        <div class="rs-angle">
+          <canvas class="rs-court" role="img" aria-label="俯视球场，近端在左，远端在右" data-label-en="Overhead court view with the near end on the left and far end on the right"></canvas>
+          <div class="rs-title"><span class="rs-eye" data-en="Overhead"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>俯视图</span><span class="rs-side" data-en="Near end on left">近端在左</span></div>
+        </div>
+        <div class="rs-angle">
+          <canvas class="rs-court" role="img" aria-label="从近端看向对面底线的模拟球路" data-label-en="Simulated trajectory from the near baseline"></canvas>
+          <div class="rs-title"><span class="rs-eye" data-en="Baseline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 18h16M12 9a3 3 0 1 0 .01 0M2 12Q12 -1 22 12Q12 25 2 12Z"/></svg>底线后视角</span><span class="rs-side">近端视角</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="rs-transport">
+      <button type="button" class="rs-play" aria-label="播放" title="播放或暂停（空格）" data-title-en="Play or pause (Space)">
+        <span class="rs-start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L19 12L6 20Z"/></svg></span>
+        <span class="rs-stop" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h3v16H6zM15 4h3v16h-3z"/></svg></span>
+      </button>
+      <div class="rs-clock"><b>00:00.00</b><span>/</span><span>00:00.00</span></div>
+      <div class="rs-moment" aria-live="polite">
+        <span class="rs-count"></span><span class="rs-hitter"></span><span class="rs-hand"></span><span class="rs-class"></span>
+      </div>
+      <div class="rs-reference"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M11 14a1 1 0 1 0 2 0a1 1 0 1 0-2 0"/></svg><span class="rs-source"></span></div>
+    </div>
+    <div class="rs-tape" aria-label="击球时间轴，按球员分轨" data-label-en="Shot timeline by player">
+      <div class="rs-stubs">
+        <div class="rs-metric"><span data-en="Speed">球速</span> <span>km/h</span><button class="rs-zoom" hidden></button></div>
+        <div class="rs-player"><span class="rs-stripe"></span><div><b>近端球员</b><small>近端</small></div></div>
+        <div class="rs-caption"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg></span><span data-en="Audio">原声</span></div>
+        <div class="rs-player"><span class="rs-stripe"></span><div><b>远端球员</b><small>远端</small></div></div>
+      </div>
+      <div class="rs-track">
+        <div class="rs-ticks" aria-hidden="true"></div>
+        <canvas class="rs-wave" role="img" aria-label="原视频音量波形，可点击定位" data-label-en="Audio waveform. Click to seek."></canvas>
+        <input class="rs-slider" aria-label="定位视频时刻" data-label-en="Seek in video" type="range" min="0" max="1" step=".001" value="0">
+        <div class="rs-seek"></div>
+        <div class="rs-needle" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="rs-foot"><div class="rs-key"><span data-en="Serve"><b>SV</b>发球</span><span data-en="Forehand"><b>FH</b>正手</span><span data-en="Backhand"><b>BH</b>反手</span></div><button class="rs-info"></button><span class="rs-tip" data-en="Space Play/Pause　← → Shots">空格 播放或暂停　← → 切换击球</span></div>
+  </div>
+  <dialog class="rs-box">
+    <div class="rs-heading"><h2></h2><button class="rs-close" title="关闭" data-title-en="Close" aria-label="关闭" data-label-en="Close">×</button></div>
+    <section class="rs-choose" hidden>
+      <p class="rs-filename"></p>
+      <div class="rs-fields">
+        <label data-en="Start">开始时间 <button data-at="from" data-en="Use current time">取当前</button><input class="rs-from" spellcheck="false" autocomplete="off"></label>
+        <label data-en="End">结束时间 <button data-at="to" data-en="Use current time">取当前</button><input class="rs-to" spellcheck="false" autocomplete="off"></label>
+      </div>
+      <div class="rs-duration"></div>
+      <p data-en="Select one or more points with the same two singles players. Include the scoreboard and changes of ends to help identify them. Enter seconds or mm:ss. File limit: 512 MB.">可选同一对单打球员的多分录像。建议保留记分牌和换场画面，方便辨认双方。支持输入秒数或分:秒，单个文件不超过 512 MB。</p>
+      <div class="rs-consent" data-en="The selected clip and its audio will be sent to OpenAI for GPT-6.3 Astra analysis. API charges apply. RallyScope requests deletion after analysis and sets a one-hour expiry on upload. Closing the window or quitting clears replays. Analyzing again incurs new charges.">确认后会将所选片段及原声发送到 OpenAI，由 GPT-6.3 Astra 分析，按你的 API 用量计费。分析结束后会请求删除云端文件，上传时设置 1 小时过期。关闭窗口或退出后清空回放，重新分析会再次计费。</div>
+      <div class="rs-actions"><button class="rs-all" data-en="Entire Video">选取全片</button><button class="rs-submit solid" data-en="Upload &amp; Analyze">上传并分析</button></div>
+    </section>
+    <section class="rs-list" hidden></section>
+    <section class="rs-summary" hidden></section>
+    <section class="rs-processing" hidden>
+      <div class="rs-loader"><i></i></div>
+      <p class="rs-status"></p>
+      <div class="rs-actions"><button class="rs-cancel" data-en="Cancel">取消</button></div>
+    </section>
+  </dialog>
+</main>
+<!-- CODE -->
+</body>
+</html>

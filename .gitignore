@@ -1,0 +1,23 @@
+.DS_Store
+.build/
+__pycache__/
+*.app/
+
+# Local recordings, exported clips and analysis artifacts
+*.[Mm][Oo][Vv]
+*.[Mm][Pp]4
+*.[Mm]4[Vv]
+/Analysis/
+/Backup/
+/History/
+/RallyScope-Jobs/
+
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.p12
+*.key
+*.keychain*
+secrets*.json
+credentials*.json
